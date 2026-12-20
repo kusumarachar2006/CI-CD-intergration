@@ -2,7 +2,12 @@
 pipeline {
     agent any
 
+    options {
+        skipDefaultCheckout(true)
+    }
+
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -11,21 +16,22 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Checking Python application'
-                bat 'python -m py_compile app.py'
+                echo 'Checking Java application'
+                bat 'javac App.java'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Executing automated tests'
-                bat 'python -m unittest app'
+                bat 'java App test'
             }
         }
 
         stage('Run Application') {
             steps {
-                bat 'python app.py'
+                echo 'Running Java application'
+                bat 'java App'
             }
         }
     }
